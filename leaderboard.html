@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Local top-10 Space Invaders leaderboard with podium, scores, levels, kills and ships." />
+    <meta name="theme-color" content="#050713" />
+    <title>Leaderboard — Space Invaders</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
+  </head>
+  <body data-page="leaderboard">
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+    <header class="site-nav">
+      <div class="inner">
+        <a class="brand" href="./" aria-label="Space Invaders home">
+          <img src="./img/logo.svg" alt="" width="30" height="30">
+          <span>Space Invaders</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./">Play</a>
+          <a href="./dashboard.html">Dashboard</a>
+          <a href="./hangar.html">Hangar</a>
+          <a href="./howto.html">How to Play</a>
+          <a href="./leaderboard.html">Leaderboard</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle sound">🔊</button>
+          <a class="btn small primary" href="./">Play now</a>
+        </div>
+      </div>
+    </header>
+<main class="wrap">
+      <header class="page-head">
+        <div class="kicker">Hall of pilots</div>
+        <h1><span class="grad">Leaderboard</span></h1>
+        <p class="lede">Your best local runs, ranked by score. Play a mission to climb the board.</p>
+      </header>
+      <div class="podium" id="podium"></div>
+      <section class="panel" style="padding:20px;overflow-x:auto">
+        <table class="table">
+          <thead><tr><th>Rank</th><th>Score</th><th>Level</th><th>Kills</th><th>Ship</th></tr></thead>
+          <tbody id="leaderTable"></tbody>
+        </table>
+      </section>
+    </main>
+    <footer class="site-foot">
+      <div class="inner">
+        <span>Space Invaders · vanilla JS + Canvas · GPL-3.0</span>
+        <nav><a href="./">Play</a><a href="./dashboard.html">Dashboard</a><a href="./hangar.html">Hangar</a><a href="./howto.html">How to Play</a><a href="./leaderboard.html">Leaderboard</a></nav>
+      </div>
+    </footer>
+    <script src="./vendor/howler.min.js"></script>
+    <script src="./audio.js"></script>
+    <script src="./vendor/motion.min.js"></script>
+    <script src="./js/starfield.js"></script>
+    <script src="./js/ships.js"></script>
+    <script src="./js/levels.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/settings.js"></script>
+    <script src="./js/ui.js"></script>
+  </body>
+</html>

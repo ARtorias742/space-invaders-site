@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Space Invaders controls, enemies, power-ups, ships, scoring and level guide." />
+    <meta name="theme-color" content="#050713" />
+    <title>How to Play — Space Invaders</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
+  </head>
+  <body data-page="howto">
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+    <header class="site-nav">
+      <div class="inner">
+        <a class="brand" href="./" aria-label="Space Invaders home">
+          <img src="./img/logo.svg" alt="" width="30" height="30">
+          <span>Space Invaders</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./">Play</a>
+          <a href="./dashboard.html">Dashboard</a>
+          <a href="./hangar.html">Hangar</a>
+          <a href="./howto.html">How to Play</a>
+          <a href="./leaderboard.html">Leaderboard</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle sound">🔊</button>
+          <a class="btn small primary" href="./">Play now</a>
+        </div>
+      </div>
+    </header>
+<main class="wrap">
+      <header class="page-head">
+        <div class="kicker">Flight manual</div>
+        <h1><span class="grad">How to play</span></h1>
+        <p class="lede">Clear every invader in a formation to finish the level. Survive the mothership fights and see how far you can push the endless waves.</p>
+      </header>
+      <div class="howto-grid">
+        <section class="panel" style="padding:20px">
+          <h3>🎮 Controls</h3>
+          <div class="key-row"><span>Move left</span><span><kbd>A</kbd> or <kbd>←</kbd></span></div>
+          <div class="key-row"><span>Move right</span><span><kbd>D</kbd> or <kbd>→</kbd></span></div>
+          <div class="key-row"><span>Fire cannon</span><span><kbd>Space</kbd></span></div>
+          <div class="key-row"><span>Pause / resume</span><span><kbd>P</kbd> or <kbd>Esc</kbd></span></div>
+          <div class="key-row"><span>Tactical tip</span><span><kbd>H</kbd></span></div>
+        </section>
+        <section class="panel" style="padding:20px">
+          <h3>🌌 Levels</h3>
+          <ol class="steps">
+            <li><span><b>1–2 · First Contact &amp; Checker Run</b>Learn the rhythm; formations speed up and drop lower each time they touch the walls.</span></li>
+            <li><span><b>3–4 · Diamond Drift &amp; Swarm Season</b>Diamond formations and holes in the swarm require precise movement.</span></li>
+            <li><span><b>5 · Mothership</b>A 30 HP boss joins the formation and fires spread shots. Focus it while dodging.</span></li>
+            <li><span><b>6–8 · Ion Storm, Void Lattice &amp; Red Giant</b>Faster invaders, tougher hulls and a second boss at level 8.</span></li>
+            <li><span><b>Endless</b>After level 8, formations keep scaling — speed, hull and fire rate all grow.</span></li>
+          </ol>
+        </section>
+        <section class="panel" style="padding:20px">
+          <h3>💊 Power-ups &amp; hazards</h3>
+          <div class="enemy-row" style="margin-bottom:12px"><div class="enemy-dot">⚡</div><div><b>Machine gun</b><br><span style="color:var(--muted);font-size:13.5px">Hold Space for rapid fire for 6 seconds.</span></div></div>
+          <div class="enemy-row" style="margin-bottom:12px"><div class="enemy-dot">🛡️</div><div><b>Shield</b><br><span style="color:var(--muted);font-size:13.5px">Absorbs one hit for 8 seconds.</span></div></div>
+          <div class="enemy-row" style="margin-bottom:12px"><div class="enemy-dot">❤️</div><div><b>Repair kit</b><br><span style="color:var(--muted);font-size:13.5px">Restores one hull point (up to your ship maximum).</span></div></div>
+          <div class="enemy-row"><div class="enemy-dot">☄️</div><div><b>Drifting mines</b><br><span style="color:var(--muted);font-size:13.5px">Shoot them for bonus points — touching one costs hull.</span></div></div>
+        </section>
+        <section class="panel" style="padding:20px;grid-column:1/-1">
+          <h3>🏆 Scoring</h3>
+          <p style="color:var(--muted);margin:0">Destroying an invader is worth <b style="color:var(--ink)">100 points × combo</b>. Boss hits give points per hit and a large bonus on destruction. Clear a level without losing a hull for a <b style="color:var(--ink)">500-point no-damage bonus</b>. Consecutive kills raise your combo multiplier (up to ×8); taking a hit resets it.</p>
+        </section>
+      </div>
+    </main>
+    <footer class="site-foot">
+      <div class="inner">
+        <span>Space Invaders · vanilla JS + Canvas · GPL-3.0</span>
+        <nav><a href="./">Play</a><a href="./dashboard.html">Dashboard</a><a href="./hangar.html">Hangar</a><a href="./howto.html">How to Play</a><a href="./leaderboard.html">Leaderboard</a></nav>
+      </div>
+    </footer>
+    <script src="./vendor/howler.min.js"></script>
+    <script src="./audio.js"></script>
+    <script src="./vendor/motion.min.js"></script>
+    <script src="./js/starfield.js"></script>
+    <script src="./js/ships.js"></script>
+    <script src="./js/levels.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/settings.js"></script>
+    <script src="./js/ui.js"></script>
+  </body>
+</html>

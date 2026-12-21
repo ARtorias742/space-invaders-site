@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Space Invaders: a multi-level arcade shooter with selectable ships, power-ups, a stats dashboard, leaderboard and animated starfields." />
+    <meta name="theme-color" content="#050713" />
+    <title>Space Invaders — Arcade</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" type="image/svg+xml" href="./img/logo.svg" />
+  </head>
+  <body data-page="play">
+    <canvas id="bgCanvas" aria-hidden="true"></canvas>
+    <header class="site-nav">
+      <div class="inner">
+        <a class="brand" href="./" aria-label="Space Invaders home">
+          <img src="./img/logo.svg" alt="" width="30" height="30">
+          <span>Space Invaders</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="./">Play</a>
+          <a href="./dashboard.html">Dashboard</a>
+          <a href="./hangar.html">Hangar</a>
+          <a href="./howto.html">How to Play</a>
+          <a href="./leaderboard.html">Leaderboard</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="icon-btn" id="soundToggle" type="button" aria-label="Toggle sound">🔊</button>
+          <a class="btn small primary" href="./hangar.html">Hangar</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap play-shell">
+      <header class="page-head">
+        <div class="kicker">Multi-level arcade shooter</div>
+        <h1><span class="grad">Space Invaders</span></h1>
+        <p class="lede">Eight handcrafted levels plus endless mode, four selectable ships, power-ups, animated starfields and a mission dashboard. Move with A/D or ←/→, fire with Space, pause with P.</p>
+      </header>
+
+      <section class="hud" aria-label="Game status">
+        <div class="stat"><div class="label">Score</div><div class="value cyan" id="scoreEl">0</div></div>
+        <div class="stat"><div class="label">Level</div><div class="value" id="levelEl">1 · First Contact</div></div>
+        <div class="stat"><div class="label">Hull</div><div class="value pink" id="livesEl">♥ ♥ ♥</div></div>
+        <div class="stat"><div class="label">Combo</div><div class="value amber" id="comboEl">×1</div></div>
+        <div class="stat"><div class="label">Ship</div><div class="value" id="shipNameEl">Falcon</div></div>
+      </section>
+
+      <div class="mission-bar">
+        <span class="pill" id="shipBadge">Falcon · Balanced</span>
+        <div class="progress" aria-label="Level progress"><i id="levelProgress"></i></div>
+        <span class="pill" id="invadersLeft">Invaders left: 0</span>
+        <div class="powerup-chips" id="powerupChips"></div>
+      </div>
+      <div class="boss-bar hidden" id="bossBar"><span>☠ Mothership</span><div class="track"><i id="bossFill"></i></div></div>
+
+      <div class="stage-wrap">
+        <div id="parentDiv">
+          <div id="screenFlash" class="screen-flash"></div>
+          <canvas id="gameCanvas" width="1024" height="576" aria-label="Space Invaders game area. Move with A and D or arrow keys, fire with Space."></canvas>
+          <div id="scoreContainer" hidden></div>
+          <div class="level-banner" id="levelBanner" aria-live="polite"><div class="inner"><small id="bannerKicker">Level 1</small><strong id="bannerTitle">First Contact</strong></div></div>
+
+          <div class="overlay" id="startScreen">
+            <div class="box">
+              <div class="kicker" style="justify-content:center">Mission control</div>
+              <h1>Space Invaders</h1>
+              <p class="sub">A neon arcade defence game. Clear each formation to advance, defeat the mothership, and chase a new high score.</p>
+              <div class="ship-preview" id="startShipPreview" aria-hidden="true"></div>
+              <div class="pill" id="startShipLabel">Falcon · Balanced</div>
+              <div class="difficulty-row">
+                <label for="difficultySelect">Difficulty</label>
+                <select id="difficultySelect"><option value="cadet">Cadet · +1 hull, slower enemies</option><option value="normal" selected>Normal · standard</option><option value="veteran">Veteran · faster, more fire</option></select>
+              </div>
+              <div class="controls">
+                <button class="btn primary" id="startButton" type="button">▶ Launch mission</button>
+                <a class="btn" href="./hangar.html">Choose ship</a>
+                <a class="btn" href="./howto.html">How to play</a>
+              </div>
+              <p class="sub" style="margin:14px 0 0;font-size:12.5px">Move <kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd> · Fire <kbd>Space</kbd> · Pause <kbd>P</kbd></p>
+            </div>
+          </div>
+
+          <div class="overlay hidden" id="levelCompleteScreen">
+            <div class="box">
+              <div class="kicker" style="justify-content:center">Level cleared</div>
+              <h1 id="levelCompleteTitle">Wave cleared!</h1>
+              <p class="sub" id="levelCompleteSub">Bonus awarded. The next wave is inbound.</p>
+              <div class="stars" id="levelStars" aria-label="Level rating"><span>★</span><span>★</span><span>★</span></div>
+              <div class="summary-grid">
+                <div><b id="lcScore">0</b><span>Score</span></div>
+                <div><b id="lcBonus">+0</b><span>Bonus</span></div>
+                <div><b id="lcCombo">×1</b><span>Best combo</span></div>
+              </div>
+              <div class="controls">
+                <button class="btn primary" id="nextLevelButton" type="button">Next level →</button>
+                <button class="btn" id="quitToMenuButton" type="button">Main menu</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overlay hidden" id="pauseScreen">
+            <div class="box">
+              <div class="kicker" style="justify-content:center">Paused</div>
+              <h1>Take a breath</h1>
+              <p class="sub">Your mission is paused. Press P or Esc to resume.</p>
+              <div class="controls">
+                <button class="btn primary" id="resumeButton" type="button">Resume</button>
+                <button class="btn" id="pauseQuitButton" type="button">End mission</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="overlay hidden" id="restartScreen">
+            <div class="box">
+              <div class="kicker" style="justify-content:center">Mission failed</div>
+              <h1>Game Over</h1>
+              <p class="sub" id="gameOverSub">The fleet overwhelmed your ship.</p>
+              <div class="summary-grid">
+                <div><b id="finalScore">0</b><span>Score</span></div>
+                <div><b id="finalLevel">1</b><span>Level</span></div>
+                <div><b id="finalKills">0</b><span>Kills</span></div>
+              </div>
+              <p class="sub" id="finalAccuracy" style="margin:0 0 4px">Accuracy 0% · Best combo ×1</p>
+              <div class="controls">
+                <button class="btn primary" id="restartButton" type="button">↻ Play again</button>
+                <a class="btn" href="./dashboard.html">View dashboard</a>
+                <a class="btn" href="./hangar.html">Hangar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="touch-pad"><button type="button" data-akey="left" aria-label="Move left">◀</button><button type="button" class="fire" data-akey="fire" aria-label="Fire">FIRE</button><button type="button" data-akey="right" aria-label="Move right">▶</button></div>
+
+      <div class="hint-row">
+        <div class="tip" id="hintText" aria-live="polite">Tap “Tactical tip” for a hint based on your current run.</div>
+        <button class="btn" id="hintButton" type="button">💡 Tactical tip</button>
+        <button class="btn" id="pauseButton" type="button">⏸ Pause</button>
+      </div>
+
+      <section class="grid g3" style="margin-top:28px">
+        <article class="card"><div class="corner"></div><h3>🚀 Multi-level campaign</h3><p>Eight designed formations — grid, checker, diamond, swarm and two mothership boss fights — followed by scaling endless waves.</p></article>
+        <article class="card" style="animation-delay:.06s"><div class="corner"></div><h3>🛸 Four ships</h3><p>Falcon, Striker, Bulwark and Phantom each change speed, fire rate, hull and cannon pattern. Unlock them as you progress.</p></article>
+        <article class="card" style="animation-delay:.12s"><div class="corner"></div><h3>📊 Dashboard &amp; leaderboard</h3><p>Every mission is recorded locally: score trends, accuracy, ship usage, achievements and a top-10 leaderboard.</p></article>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="inner">
+        <span>Space Invaders · vanilla JS + Canvas · GPL-3.0</span>
+        <nav><a href="./">Play</a><a href="./dashboard.html">Dashboard</a><a href="./hangar.html">Hangar</a><a href="./howto.html">How to Play</a><a href="./leaderboard.html">Leaderboard</a></nav>
+      </div>
+    </footer>
+
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/howler.min.js"></script>
+    <script src="./audio.js"></script>
+    <script src="./js/util.js"></script>
+    <script src="./vendor/motion.min.js"></script>
+    <script src="./js/starfield.js"></script>
+    <script src="./js/ships.js"></script>
+    <script src="./js/levels.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/classes/Player.js"></script>
+    <script src="./js/classes/Projectile.js"></script>
+    <script src="./js/classes/Particle.js"></script>
+    <script src="./js/classes/InvaderProjectile.js"></script>
+    <script src="./js/classes/Invader.js"></script>
+    <script src="./js/classes/Grid.js"></script>
+    <script src="./js/classes/Bomb.js"></script>
+    <script src="./js/settings.js"></script>
+    <script src="./js/ui.js"></script>
+    <script src="./index.js"></script>
+  </body>
+</html>
